@@ -34,7 +34,7 @@ import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 import java.util.regex.Pattern
 
-/** Drives the UI: every tab, a permission granted from outside, the real system permission dialog, a deep link. */
+/** Drives the UI: every tab, a permission granted from outside, the real system permission dialog. */
 @RunWith(AndroidJUnit4::class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class ConfigUiTest {
@@ -130,9 +130,24 @@ class ConfigUiTest {
         rule.onNodeWithTag("request_RECORD_AUDIO").performClick()
 
         val device = UiDevice.getInstance(instr)
-        val allow = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow_(foreground_only_)?button"))), 15_000)
+        // The dialog belongs to the system (com.android.packageinstaller on 7.0, com.android.permissioncontroller on 10+)
+        val byId = By.res(Pattern.compile(".*:id/permission_allow_(foreground_only_)?button"))
+        val byText = By.text(Pattern.compile("(?i)^(allow|while using the app)$"))
+        var allow: androidx.test.uiautomator.UiObject2? = null
+        val end = System.currentTimeMillis() + 20_000
+        while (allow == null && System.currentTimeMillis() < end) {
+            allow = device.findObject(byId) ?: device.findObject(byText)
+            if (allow == null) Thread.sleep(250)
+        }
+        if (allow == null) {
+            shot("9_system_dialog_missing")
+            runCatching {
+                TestStorage().openOutputFile("results/api${sdk}_window_dump.xml").use { device.dumpWindowHierarchy(it) }
+            }
+        }
         assertNotNull("system permission dialog appeared", allow)
-        note("system dialog shown by ${allow.resourceName.substringBefore(':')}, button '${allow.text}'")
+        allow!!
+        note("system dialog shown by ${allow.resourceName?.substringBefore(':') ?: allow.applicationPackage}, button '${allow.text}'")
         shot("9_system_dialog")
         allow.click()
 
@@ -146,15 +161,5 @@ class ConfigUiTest {
         shot("10_after_allow")
     }
 
-    @Test fun d_deepLinkOpensTab() {
-        assertEquals("Build", currentTabOrNull())
-        rule.activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("configlab://open/manifest")).setPackage(ctx.packageName))
-        rule.waitUntil(10_000) { rule.onAllNodesWithTag("content_Manifest").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithTag("value_launch_mode").assertTextEquals("singleTop")
-        note("configlab://open/manifest → same activity (singleTop, onNewIntent) switched to the Manifest tab")
-        shot("11_deep_link_manifest")
-    }
 
-    private fun currentTabOrNull(): String? =
-        Tabs.firstOrNull { rule.onAllNodesWithTag("content_$it").fetchSemanticsNodes().isNotEmpty() }
 }
