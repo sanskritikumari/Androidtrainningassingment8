@@ -1,0 +1,3 @@
+[API 24] c_systemPermissionDialog: PASSED
+  system dialog shown by com.android.packageinstaller, button 'ALLOW'
+  user tapped Allow → RECORD_AUDIO GRANTED, UI refreshed by the result callback

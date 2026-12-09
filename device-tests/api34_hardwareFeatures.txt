@@ -1,0 +1,15 @@
+[API 34] hardwareFeatures: PASSED
+  android.hardware.sensor.accelerometer    required  present=true
+  android.hardware.sensor.gyroscope        optional  present=true
+  android.hardware.sensor.compass          optional  present=true
+  android.hardware.sensor.light            optional  present=true
+  android.hardware.sensor.proximity        optional  present=true
+  android.hardware.sensor.stepcounter      optional  present=false
+  android.hardware.camera.any              optional  present=true
+  android.hardware.camera                  optional  present=true
+  android.hardware.microphone              optional  present=true
+  android.hardware.location                optional  present=true
+  android.hardware.location.gps            optional  present=true
+  android.hardware.location.network        optional  present=true
+  android.hardware.touchscreen             optional  present=true
+  OpenGL ES 2.0                            required  present=true

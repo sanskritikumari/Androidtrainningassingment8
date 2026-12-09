@@ -1,0 +1,16 @@
+[API 34] permissionsAndProtectionLevels: PASSED
+  INTERNET                     normal               all versions   applies=true granted=true
+  ACCESS_NETWORK_STATE         normal               all versions   applies=true granted=true
+  VIBRATE                      normal               all versions   applies=true granted=true
+  HIGH_SAMPLING_RATE_SENSORS   normal               API 31+        applies=true granted=true
+  CAMERA                       dangerous            all versions   applies=true granted=false
+  RECORD_AUDIO                 dangerous            all versions   applies=true granted=false
+  ACCESS_COARSE_LOCATION       dangerous            all versions   applies=true granted=false
+  ACCESS_FINE_LOCATION         dangerous            all versions   applies=true granted=false
+  ACTIVITY_RECOGNITION         dangerous            API 29+        applies=true granted=false
+  POST_NOTIFICATIONS           dangerous            API 33+        applies=true granted=false
+  READ_EXTERNAL_STORAGE        dangerous            up to API 32   applies=false granted=false
+  READ_MEDIA_IMAGES            dangerous            API 33+        applies=true granted=false
+  DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION signature            all versions   applies=true granted=true
+  READ_MEDIA_VISUAL_USER_SELECTED dangerous            all versions   applies=true granted=false
+  PackageManager.requestedPermissions on this device: INTERNET, ACCESS_NETWORK_STATE, VIBRATE, HIGH_SAMPLING_RATE_SENSORS, CAMERA, RECORD_AUDIO, ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION, ACTIVITY_RECOGNITION, POST_NOTIFICATIONS, READ_MEDIA_IMAGES, DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, READ_MEDIA_VISUAL_USER_SELECTED

@@ -1,0 +1,3 @@
+[API 34] c_systemPermissionDialog: PASSED
+  system dialog shown by com.android.permissioncontroller, button 'WHILE USING THE APP'
+  user tapped Allow → RECORD_AUDIO GRANTED, UI refreshed by the result callback

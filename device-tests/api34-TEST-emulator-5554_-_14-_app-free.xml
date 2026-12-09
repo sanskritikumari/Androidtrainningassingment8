@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.example.configlab.ConfigInstrumentedTest" tests="10" failures="0" errors="0" skipped="0" time="38.271" timestamp="2026-12-09T11:12:23" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 14" />
+    <property name="flavor" value="free" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="hardwareFeatures" classname="com.example.configlab.ConfigInstrumentedTest" time="0.211" />
+  <testcase name="buildVariantValues" classname="com.example.configlab.ConfigInstrumentedTest" time="0.002" />
+  <testcase name="sdkLevels" classname="com.example.configlab.ConfigInstrumentedTest" time="0.001" />
+  <testcase name="permissionsAndProtectionLevels" classname="com.example.configlab.ConfigInstrumentedTest" time="0.067" />
+  <testcase name="manifestApplicationAndActivity" classname="com.example.configlab.ConfigInstrumentedTest" time="0.005" />
+  <testcase name="sensorsDeliverData" classname="com.example.configlab.ConfigInstrumentedTest" time="0.102" />
+  <testcase name="a_everyTab" classname="com.example.configlab.ConfigUiTest" time="12.477" />
+  <testcase name="b_permissionGrantedOutsideAppIsPickedUp" classname="com.example.configlab.ConfigUiTest" time="5.971" />
+  <testcase name="c_systemPermissionDialog" classname="com.example.configlab.ConfigUiTest" time="10.556" />
+  <testcase name="deepLinkOpensManifestTab" classname="com.example.configlab.DeepLinkTest" time="3.504" />
+</testsuite>

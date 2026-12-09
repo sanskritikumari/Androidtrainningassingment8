@@ -1,0 +1,13 @@
+[API 24] manifestApplicationAndActivity: PASSED
+  MainActivity exported = true
+  launchMode = singleTop
+  configChanges = orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden
+  windowSoftInputMode = adjustResize
+  allowBackup = true
+  supportsRtl = true
+  usesCleartextTraffic = false
+  HTTP to 10.0.2.2 allowed (NSC) = true
+  HTTP to example.com allowed (NSC) = false
+  meta-data API_KEY (placeholder) = debug-key-000
+  configlab://open/… handled by = MainActivity
+  FileProvider authority = com.example.configlab.free.debug.fileprovider

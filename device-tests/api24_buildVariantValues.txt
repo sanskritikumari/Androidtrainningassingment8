@@ -1,0 +1,16 @@
+[API 24] buildVariantValues: PASSED
+  applicationId = com.example.configlab.free.debug
+  Installed package = com.example.configlab.free.debug
+  namespace (R / BuildConfig package) = com.example.configlab
+  Product flavor = free
+  Build type = debug
+  Build variant = freeDebug
+  Debuggable = true
+  versionName = 1.2.0-debug
+  versionCode = 3
+  BuildConfig.API_BASE_URL = http://10.0.2.2:8080/
+  BuildConfig.IS_PRO = false
+  BuildConfig.MAX_PROJECTS = 3
+  @string/app_name (resValue) = ConfigLab Debug
+  @string/tier_description (flavor res) = Free edition: up to 3 projects
+  resourceConfigurations = en, hi → Project settings and manifest explorer

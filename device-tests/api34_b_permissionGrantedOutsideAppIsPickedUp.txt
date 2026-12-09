@@ -1,0 +1,4 @@
+[API 34] b_permissionGrantedOutsideAppIsPickedUp: PASSED
+  CAMERA after install: DENIED (dangerous permissions are never granted at install)
+  INTERNET after install: GRANTED (normal)
+  after 'pm grant' + Refresh: CAMERA GRANTED

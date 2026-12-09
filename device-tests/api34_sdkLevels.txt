@@ -1,0 +1,6 @@
+[API 34] sdkLevels: PASSED
+  compileSdk = 34
+  minSdk = 24 (Android 7.0 Nougat)
+  targetSdk = 34 (Android 14)
+  This device = 34 (Android 14)
+  Runtime permission model = yes (API 23+)

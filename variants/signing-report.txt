@@ -1,0 +1,72 @@
+Variant: freeDebug
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: proDebug
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: freeRelease
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: proRelease
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: freeStaging
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: proStaging
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: freeDebugAndroidTest
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------
+Variant: proDebugAndroidTest
+Config: debug
+Store: /home/runner/.config/.android/debug.keystore
+Alias: AndroidDebugKey
+MD5: 5D:5D:34:FD:18:29:89:6B:72:E7:7A:FF:76:7A:01:88
+SHA1: 55:A9:52:C3:CC:B8:A9:E0:1A:5B:AF:EE:77:DE:3E:02:6F:E8:09:58
+SHA-256: 8F:19:55:72:DD:9A:FB:77:32:C5:3E:F2:90:7F:56:03:30:A7:9E:A6:F1:7C:1B:A5:18:40:D5:97:89:2F:0B:98
+Valid until: Friday, December 1, 2056
+----------

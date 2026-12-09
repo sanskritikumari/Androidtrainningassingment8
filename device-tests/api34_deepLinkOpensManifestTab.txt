@@ -1,0 +1,2 @@
+[API 34] deepLinkOpensManifestTab: PASSED
+  configlab://open/manifest resolved to MainActivity and opened the Manifest tab

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.configlab.ConfigRulesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T11:09:29" hostname="runnervm5g69j" time="0.057">
+  <properties/>
+  <testcase name="permissionVersionRanges" classname="com.example.configlab.ConfigRulesTest" time="0.024"/>
+  <testcase name="runtimePermissionModel" classname="com.example.configlab.ConfigRulesTest" time="0.001"/>
+  <testcase name="deviceClassesAndDensity" classname="com.example.configlab.ConfigRulesTest" time="0.0"/>
+  <testcase name="manifestActivityAttributes" classname="com.example.configlab.ConfigRulesTest" time="0.029"/>
+  <testcase name="androidVersionNames" classname="com.example.configlab.ConfigRulesTest" time="0.0"/>
+  <testcase name="protectionLevels" classname="com.example.configlab.ConfigRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

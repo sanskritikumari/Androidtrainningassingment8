@@ -1,0 +1,3 @@
+[API 34] sensorsDeliverData: PASSED
+  accelerometer: x=0.00 y=9.78 z=0.81 |g|=9.81
+  18 sensors: accelerometer, gyroscope, magnetic_field, orientation, ambient_temperature, proximity, light, pressure, relative_humidity, magnetic_field_uncalibrated, gyroscope_uncalibrated, accelerometer_uncalibrated, game_rotation_vector, geomagnetic_rotation_vector, gravity, linear_acceleration, rotation_vector, orientation
