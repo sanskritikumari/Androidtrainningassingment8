@@ -91,7 +91,9 @@ jobs:
           mkdir -p results/screenshots results/device-tests
           find app/build/outputs -path '*additional_output*' -name '*.png' -exec cp {} results/screenshots/ \; || true
           find app/build/outputs -path '*additional_output*' -name 'api*.txt' -exec cp {} results/device-tests/ \; || true
-          for x in $(find app/build/outputs/androidTest-results -name 'TEST-*.xml'); do cp "$x" "results/device-tests/api${{ matrix.api }}-$(basename "$x")"; done
+          find app/build/outputs/androidTest-results -name 'TEST-*.xml' -print0 | while IFS= read -r -d '' x; do
+            cp "$x" "results/device-tests/api${{ matrix.api }}-$(basename "$x" | tr ' ' '_')"
+          done
           ls -R results
 
       - uses: actions/upload-artifact@v4
