@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Runs every test in app/src/androidTest on the selected device -->
+  <configuration default="false" name="ConfigLab instrumented tests" type="AndroidTestRunConfigurationType" factoryName="Android Instrumented Tests">
+    <module name="ConfigLab.app.androidTest" />
+    <option name="TESTING_TYPE" value="0" />
+    <option name="EXTRA_OPTIONS" value="" />
+    <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+    <method v="2">
+      <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,129 @@
+name: ConfigLab (build settings + manifest)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # -------------------------------------------------------------- all 6 variants, lint, manifests
+  variants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests + build every variant (free/pro × debug/staging/release) + lint
+        run: ./gradlew testFreeDebugUnitTest testProDebugUnitTest assemble lintFreeDebug --stacktrace
+
+      - name: Inspect what each APK really contains
+        run: |
+          mkdir -p results/variants results/merged-manifests results/unit-tests
+          AAPT2="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/aapt2"
+          for apk in $(find app/build/outputs/apk -name '*.apk' | sort); do
+            v=$(basename "$apk" .apk)
+            {
+              echo "### $v  ($(du -k "$apk" | cut -f1) KB)"
+              "$AAPT2" dump badging "$apk" | grep -E "^(package|sdkVersion|targetSdkVersion|application-label|uses-permission|uses-feature|uses-implied|feature-group|supports-screens|native-code|densities|locales|application-debuggable)" || true
+              echo
+            } >> results/variants/apk-badging.txt
+          done
+          find app/build/outputs/apk -name '*.apk' -exec ls -l {} \; > results/variants/apk-list.txt
+          for f in $(find app/build/intermediates -path '*merged_manifest*' -name AndroidManifest.xml); do
+            v=$(echo "$f" | sed -E 's#.*/merged_manifests?/([^/]+)/.*#\1#'); cp "$f" "results/merged-manifests/$v-AndroidManifest.xml"
+          done
+          cp app/build/outputs/logs/manifest-merger-free-debug-report.txt results/merged-manifests/ || true
+          cp app/build/reports/lint-results-freeDebug.html results/variants/lint-report.html || true
+          cp app/build/reports/lint-results-freeDebug.txt results/variants/lint-report.txt || true
+          cp app/build/test-results/testFreeDebugUnitTest/*.xml results/unit-tests/ || true
+          ./gradlew -q signingReport > results/variants/signing-report.txt || true
+          mkdir -p results/apks
+          cp $(find app/build/outputs/apk -name '*release.apk') results/apks/ || true
+          ls -R results
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: variants, path: results/ }
+
+  # -------------------------------------------------------------- run on minSdk and targetSdk
+  emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build freeDebug + tests
+        run: ./gradlew assembleFreeDebug assembleFreeDebugAndroidTest --stacktrace
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Instrumented + UI tests on API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./gradlew connectedFreeDebugAndroidTest --stacktrace
+
+      - name: Collect results
+        if: always()
+        run: |
+          mkdir -p results/screenshots results/device-tests
+          find app/build/outputs -path '*additional_output*' -name '*.png' -exec cp {} results/screenshots/ \; || true
+          find app/build/outputs -path '*additional_output*' -name 'api*.txt' -exec cp {} results/device-tests/ \; || true
+          for x in $(find app/build/outputs/androidTest-results -name 'TEST-*.xml'); do cp "$x" "results/device-tests/api${{ matrix.api }}-$(basename "$x")"; done
+          ls -R results
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: emulator-api${{ matrix.api }}, path: results/ }
+
+  # -------------------------------------------------------------- publish
+  publish:
+    needs: [variants, emulator]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dl }
+      - name: Merge results
+        run: |
+          mkdir -p out
+          for d in dl/*; do cp -r "$d"/* out/ 2>/dev/null || true; done
+          ls -R out
+      - name: Publish release APKs
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: ConfigLab (latest release builds)
+          body: freeRelease and proRelease APKs (R8-shrunk) built from ${{ github.sha }}. Signed with the debug key for demo purposes.
+          files: out/apks/*.apk
+          fail_on_unmatched_files: false
+      - name: Push results branch
+        working-directory: out
+        run: |
+          rm -rf apks
+          git init -q -b results
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Results from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" results

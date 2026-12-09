@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the FREE flavor (src/free/res) -->
+<resources>
+    <string name="tier_description">Free edition: up to 3 projects</string>
+</resources>

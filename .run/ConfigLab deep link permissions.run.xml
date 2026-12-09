@@ -1,0 +1,17 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Launches the app through the manifest's deep link intent-filter instead of the launcher -->
+  <configuration default="false" name="ConfigLab deep link permissions" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="ConfigLab.app.main" />
+    <option name="DEPLOY" value="true" />
+    <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+    <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+    <option name="MODE" value="deep_link" />
+    <option name="DEEP_LINK" value="configlab://open/permissions" />
+    <option name="CLEAR_LOGCAT" value="false" />
+    <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+    <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+    <method v="2">
+      <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+    </method>
+  </configuration>
+</component>
